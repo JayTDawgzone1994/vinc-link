@@ -1,0 +1,22 @@
+set(vectors "${PROJECT_SOURCE_DIR}/docs/vectors")
+set(traces "${CMAKE_CURRENT_BINARY_DIR}/traces.hpp")
+add_custom_command(OUTPUT "${traces}" COMMAND Python3::Interpreter
+    "${CMAKE_CURRENT_SOURCE_DIR}/traces.py" "${vectors}" "${traces}"
+    DEPENDS traces.py "${vectors}/VINC-Link-Vectors-v0.2.json" "${vectors}/VINC-Link-Recovery-v0.2-r1.json"
+    VERBATIM)
+add_custom_target(link_test_traces DEPENDS "${traces}")
+function(link_tests suffix)
+    add_executable(link_${suffix} ${ARGN})
+    add_dependencies(link_${suffix} link_test_traces)
+    target_include_directories(link_${suffix} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+    target_link_libraries(link_${suffix} PRIVATE vinc_link::core)
+    if(VINC_LINK_GENERATE)
+        target_link_libraries(link_${suffix} PRIVATE vinc_link::fixtures)
+        target_compile_definitions(link_${suffix} PRIVATE LINK_GENERATED)
+    endif()
+    vinc_link_freestanding(link_${suffix})
+    add_test(NAME link.${suffix} COMMAND link_${suffix})
+    set_tests_properties(link.${suffix} PROPERTIES TIMEOUT 30)
+endfunction()
+link_tests(recovery recovery.cpp)
+link_tests(generic generic.cpp)

@@ -1,0 +1,1607 @@
+{
+  "format": "VINC-Link-Recovery-v0.2-r1",
+  "wire_version": 2,
+  "base": "VINC-Link-Vectors-v0.2.json",
+  "base_sha256": "727cd151e6d586ae65c6a344017ef55e349d3928f5cbbfc414ae8b92f210902d",
+  "scope": "Review data only. No test execution claimed. Preserve the base frames and all T01-T24. R cases exercise automatic scheduling; do not apply the base manual-only scheduling rule.",
+  "rules": {
+    "time": "Independent cases. Times in local monotonic ms on aligned virtual clocks. Complete preconditions at 0 before steps. Process deadlines before inputs. Rows at equal times are ordered. Both peers get service every ms. Idle transmitters are writable. Each established endpoint normally sends its own heartbeat every 250 ms. Explicitly listed beats replace scheduled beats at that instant. An endpoint waiting for READY never sends BEAT.",
+    "steps": "[time_ms, action, frame_key_or_null, expectation]. Resolve frame keys in frames then base.frames. An observed emission must be produced without external prompting. Faults, injected traffic and peer stubs are explicit.",
+    "actions": {
+      "rx": "Inject complete frame at recipient. No corresponding automatic send.",
+      "tx": "Observe emission and deliver entire frame immediately unless expectation explicitly stages a reply.",
+      "lost": "Observe emission but discard entire frame before receiver.",
+      "short": "Accept exactly the named number of leading bytes. Do not progress until another step allows it.",
+      "finish": "Accept the remaining suffix only. Compare concatenated output to the complete frame.",
+      "event": "Fixture changes a local input, clock, stream state or availability.",
+      "tick": "Advance time and observe."
+    },
+    "peers": "D-only or H-only means the other peer is scripted. For H-only tests replies are injected at listed times, not automatically. Unlisted peer responses in paired tests use zero simulated transit time unless a row gates or delays them.",
+    "timers_ms": {
+      "offer": 750,
+      "ready": 750,
+      "heartbeat": 250,
+      "offline": 750,
+      "stale": 150,
+      "initial": 750,
+      "management": 750,
+      "partial": 200,
+      "tx": 200,
+      "max_age_exclusive": 50,
+      "invalid_retry": 250,
+      "refuse_backoff": [
+        250,
+        500,
+        1000,
+        2000
+      ]
+    },
+    "initial": "Unless specified there is one authorized reader for gimbal/state, one device, no unrelated requests, and no unlisted sensor samples. Seed session and stream numbers from the referenced base precondition. Data frames with seed values assume source acquisition strictly after the listed cut.",
+    "peer_scope": "H or D is the endpoint under test, pair means both. Non-automatic fault injection overrides normal peer generation. Mode D starts with no H-side automatic requests. For mode H the scripted D never replies unless listed. Observe each listed tx exactly once and require no additional unlisted OPEN, DATA or responses. Normal idle heartbeats and repeated HELLO are permitted on schedule."
+  },
+  "frames": {
+    "left1": {
+      "dir": "D>H",
+      "kind": 33,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 0,
+      "payload_hex": "02",
+      "crc_le": "8917FB95",
+      "wire_hex": "0006564C0221010101120102030405060708090A0B0C0D0E0F100101010101010106028917FB9500"
+    },
+    "refused2": {
+      "dir": "D>H",
+      "kind": 18,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 2,
+      "seq": 0,
+      "payload_hex": "0100000000000000000000",
+      "crc_le": "5FACC548",
+      "wire_hex": "0006564C02120B0101120102030405060708090A0B0C0D0E0F10020101010101010201010101010101010101055FACC54800"
+    },
+    "request3": {
+      "dir": "H>D",
+      "kind": 16,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 3,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10C000C67696D62616C2F7374617465",
+      "crc_le": "2EB9F76C",
+      "wire_hex": "0006564C0210170101120102030405060708090A0B0C0D0E0F10030101010101010A587DEF405AAD2EA10C120C67696D62616C2F73746174652EB9F76C00"
+    },
+    "refused3": {
+      "dir": "D>H",
+      "kind": 18,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 3,
+      "seq": 0,
+      "payload_hex": "0100000000000000000000",
+      "crc_le": "B8E0FEF1",
+      "wire_hex": "0006564C02120B0101120102030405060708090A0B0C0D0E0F1003010101010101020101010101010101010105B8E0FEF100"
+    },
+    "request4": {
+      "dir": "H>D",
+      "kind": 16,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 4,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10C000C67696D62616C2F7374617465",
+      "crc_le": "7CEC6F02",
+      "wire_hex": "0006564C0210170101120102030405060708090A0B0C0D0E0F10040101010101010A587DEF405AAD2EA10C120C67696D62616C2F73746174657CEC6F0200"
+    },
+    "refused4": {
+      "dir": "D>H",
+      "kind": 18,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 4,
+      "seq": 0,
+      "payload_hex": "0100000000000000000000",
+      "crc_le": "1E9D6AD0",
+      "wire_hex": "0006564C02120B0101120102030405060708090A0B0C0D0E0F10040101010101010201010101010101010101051E9D6AD000"
+    },
+    "request5": {
+      "dir": "H>D",
+      "kind": 16,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 5,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10C000C67696D62616C2F7374617465",
+      "crc_le": "F18CC87A",
+      "wire_hex": "0006564C0210170101120102030405060708090A0B0C0D0E0F10050101010101010A587DEF405AAD2EA10C120C67696D62616C2F7374617465F18CC87A00"
+    },
+    "refused5": {
+      "dir": "D>H",
+      "kind": 18,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 5,
+      "seq": 0,
+      "payload_hex": "0100000000000000000000",
+      "crc_le": "F9D15169",
+      "wire_hex": "0006564C02120B0101120102030405060708090A0B0C0D0E0F1005010101010101020101010101010101010105F9D1516900"
+    },
+    "request6": {
+      "dir": "H>D",
+      "kind": 16,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 6,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10C000C67696D62616C2F7374617465",
+      "crc_le": "662D21F3",
+      "wire_hex": "0006564C0210170101120102030405060708090A0B0C0D0E0F10060101010101010A587DEF405AAD2EA10C120C67696D62616C2F7374617465662D21F300"
+    },
+    "refused6": {
+      "dir": "D>H",
+      "kind": 18,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 6,
+      "seq": 0,
+      "payload_hex": "0100000000000000000000",
+      "crc_le": "2172F0A7",
+      "wire_hex": "0006564C02120B0101120102030405060708090A0B0C0D0E0F10060101010101010201010101010101010101052172F0A700"
+    },
+    "request7": {
+      "dir": "H>D",
+      "kind": 16,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 7,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10C000C67696D62616C2F7374617465",
+      "crc_le": "EB4D868B",
+      "wire_hex": "0006564C0210170101120102030405060708090A0B0C0D0E0F10070101010101010A587DEF405AAD2EA10C120C67696D62616C2F7374617465EB4D868B00"
+    },
+    "recovered3": {
+      "dir": "D>H",
+      "kind": 17,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 3,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10B00000000000000000000000C00",
+      "crc_le": "0E598A09",
+      "wire_hex": "0006564C0211160101120102030405060708090A0B0C0D0E0F10030101010101010A587DEF405AAD2EA10B01010101010101010101020C050E598A0900"
+    },
+    "new3": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 3,
+      "seq": 1,
+      "payload_hex": "0100000000000000A1860100000000000000803E",
+      "crc_le": "589C94CB",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F1003010102010101020101010101010104A1860101010101010107803E589C94CB00"
+    },
+    "cut102": {
+      "dir": "D>H",
+      "kind": 17,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10900000066000000000000000C00",
+      "crc_le": "F7EA5719",
+      "wire_hex": "0006564C0211160101120102030405060708090A0B0C0D0E0F10010101010101010A587DEF405AAD2EA10901010266010101010101020C05F7EA571900"
+    },
+    "rollback2": {
+      "dir": "D>H",
+      "kind": 17,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 2,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10900000064000000000000000C00",
+      "crc_le": "57A8DAB4",
+      "wire_hex": "0006564C0211160101120102030405060708090A0B0C0D0E0F10020101010101010A587DEF405AAD2EA10901010264010101010101020C0557A8DAB400"
+    },
+    "at101": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 2,
+      "seq": 1,
+      "payload_hex": "650000000000000001000000000000000000003F",
+      "crc_le": "3D22F40E",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F100201010201010102650101010101010201010101010101010101063F3D22F40E00"
+    },
+    "release2": {
+      "dir": "H>D",
+      "kind": 19,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 2,
+      "seq": 0,
+      "payload_hex": "",
+      "crc_le": "F1E43752",
+      "wire_hex": "0005564C0213010101120102030405060708090A0B0C0D0E0F100201010101010105F1E4375200"
+    },
+    "released2": {
+      "dir": "D>H",
+      "kind": 20,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 2,
+      "seq": 0,
+      "payload_hex": "",
+      "crc_le": "E878EC9E",
+      "wire_hex": "0005564C0214010101120102030405060708090A0B0C0D0E0F100201010101010105E878EC9E00"
+    },
+    "cut101": {
+      "dir": "D>H",
+      "kind": 17,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10900000065000000000000000C00",
+      "crc_le": "E9104141",
+      "wire_hex": "0006564C0211160101120102030405060708090A0B0C0D0E0F10010101010101010A587DEF405AAD2EA10901010265010101010101020C05E910414100"
+    },
+    "afterCut": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 1,
+      "payload_hex": "660000000000000051C3000000000000000000BF",
+      "crc_le": "3DB91763",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F100101010201010102660101010101010351C3010101010101010106BF3DB9176300"
+    },
+    "maxCorrupt": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 4294967295,
+      "payload_hex": "6700000000000000A1860100000000000000803E",
+      "crc_le": "AA2844E1",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F1001010106FFFFFFFF6701010101010104A1860101010101010107803EAA2844E100",
+      "fault": "CRC byte 0 XOR 01"
+    },
+    "healthy2": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 5,
+      "seq": 2,
+      "payload_hex": "020000000000000002000000000000000000000080000000C0FFFFFFC1FFFFFFC2FFFFFFC3FFFFFFC4FFFFFFC5FFFFFFC6FFFFFFC7FFFFFFC8FFFFFFC9FFFFFFCAFFFFFFCBFFFFFFCCFFFFFFCDFFFFFFCEFFFFFFCFFFFFFFD0FFFFFFD1FFFFFFD2FFFFFFD3FFFFFFD4FFFFFFD5FFFFFFD6FFFFFFD7FFFFFFD8FFFFFFD9FFFFFFDAFFFFFFDBFFFFFFDCFFFFFFDDFFFFFFDEFFFFFFDFFFFFFFE0FFFFFFE1FFFFFFE2FFFFFFE3FFFFFFE4FFFFFFE5FFFFFFE6FFFFFFE7FFFFFFE8FFFFFFE9FFFFFFEAFFFFFFEBFFFFFFECFFFFFFEDFFFFFFEEFFFFFFEFFFFFFFF0FFFFFFF1FFFFFFF2FFFFFFF3FFFFFFF4FFFFFFF5FFFFFFF6FFFFFFF7FFFFFFF8FFFFFFF9FFFFFFFAFFFFFFFBFFFFFFFCFFFFFFFDFFFFFFFEFFFFFFFFFFFFFF000000000100000002000000030000000400000005000000060000000700000008000000090000000A0000000B0000000C0000000D0000000E0000000F000000100000001100000012000000130000001400000015000000160000001700000018000000190000001A0000001B0000001C0000001D0000001E0000001F000000200000002100000022000000230000002400000025000000260000002700000028000000290000002A0000002B0000002C0000002D0000002E0000002F000000300000003100000032000000330000003400000035000000360000003700000038000000390000003A0000003B0000003C0000003D0000003E0000003F000000000000000000000000000000",
+      "crc_le": "D246139D",
+      "wire_hex": "0007564C0220240201120102030405060708090A0B0C0D0E0F1005010102020101020201010101010102020101010101010101010102800101FFC0FFFFFFC1FFFFFFC2FFFFFFC3FFFFFFC4FFFFFFC5FFFFFFC6FFFFFFC7FFFFFFC8FFFFFFC9FFFFFFCAFFFFFFCBFFFFFFCCFFFFFFCDFFFFFFCEFFFFFFCFFFFFFFD0FFFFFFD1FFFFFFD2FFFFFFD3FFFFFFD4FFFFFFD5FFFFFFD6FFFFFFD7FFFFFFD8FFFFFFD9FFFFFFDAFFFFFFDBFFFFFFDCFFFFFFDDFFFFFFDEFFFFFFDFFFFFFFE0FFFFFFE1FFFFFFE2FFFFFFE3FFFFFFE4FFFFFFE5FFFFFFE6FFFFFFE7FFFFFFE8FFFFFFE9FFFFFFEAFFFFFFEBFFFFFFECFFFFFFEDFFFFFFEEFFFFFFEFFFFFFFF0FFFFFFF1FFFFFFF2FFFFFFF3FFFFFFF4FFFFFFF5FFFFFFF6FFFFFFF7FFFFFFF8FFFFFFF9FFFFFFFAFFFFFFFBFFFFFFFCFFFFFFFDFFFFFFFEFFFFFFFFFF03FFFF010101020101010202010102030101020401010205010102060101020701010208010102090101020A0101020B0101020C0101020D0101020E0101020F010102100101021101010212010102130101021401010215010102160101021701010218010102190101021A0101021B0101021C0101021D0101021E0101021F010102200101022101010222010102230101022401010225010102260101022701010228010102290101022A0101022B0101022C0101022D0101022E0101022F010102300101023101010232010102330101023401010235010102360101023701010238010102390101023A0101023B0101023C0101023D0101023E0101023F010101010101010101010101010105D246139D00"
+    },
+    "healthy3": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 5,
+      "seq": 3,
+      "payload_hex": "030000000000000003000000000000000000000080000000C0FFFFFFC1FFFFFFC2FFFFFFC3FFFFFFC4FFFFFFC5FFFFFFC6FFFFFFC7FFFFFFC8FFFFFFC9FFFFFFCAFFFFFFCBFFFFFFCCFFFFFFCDFFFFFFCEFFFFFFCFFFFFFFD0FFFFFFD1FFFFFFD2FFFFFFD3FFFFFFD4FFFFFFD5FFFFFFD6FFFFFFD7FFFFFFD8FFFFFFD9FFFFFFDAFFFFFFDBFFFFFFDCFFFFFFDDFFFFFFDEFFFFFFDFFFFFFFE0FFFFFFE1FFFFFFE2FFFFFFE3FFFFFFE4FFFFFFE5FFFFFFE6FFFFFFE7FFFFFFE8FFFFFFE9FFFFFFEAFFFFFFEBFFFFFFECFFFFFFEDFFFFFFEEFFFFFFEFFFFFFFF0FFFFFFF1FFFFFFF2FFFFFFF3FFFFFFF4FFFFFFF5FFFFFFF6FFFFFFF7FFFFFFF8FFFFFFF9FFFFFFFAFFFFFFFBFFFFFFFCFFFFFFFDFFFFFFFEFFFFFFFFFFFFFF000000000100000002000000030000000400000005000000060000000700000008000000090000000A0000000B0000000C0000000D0000000E0000000F000000100000001100000012000000130000001400000015000000160000001700000018000000190000001A0000001B0000001C0000001D0000001E0000001F000000200000002100000022000000230000002400000025000000260000002700000028000000290000002A0000002B0000002C0000002D0000002E0000002F000000300000003100000032000000330000003400000035000000360000003700000038000000390000003A0000003B0000003C0000003D0000003E0000003F000000000000000000000000000000",
+      "crc_le": "F51ACB74",
+      "wire_hex": "0007564C0220240201120102030405060708090A0B0C0D0E0F1005010102030101020301010101010102030101010101010101010102800101FFC0FFFFFFC1FFFFFFC2FFFFFFC3FFFFFFC4FFFFFFC5FFFFFFC6FFFFFFC7FFFFFFC8FFFFFFC9FFFFFFCAFFFFFFCBFFFFFFCCFFFFFFCDFFFFFFCEFFFFFFCFFFFFFFD0FFFFFFD1FFFFFFD2FFFFFFD3FFFFFFD4FFFFFFD5FFFFFFD6FFFFFFD7FFFFFFD8FFFFFFD9FFFFFFDAFFFFFFDBFFFFFFDCFFFFFFDDFFFFFFDEFFFFFFDFFFFFFFE0FFFFFFE1FFFFFFE2FFFFFFE3FFFFFFE4FFFFFFE5FFFFFFE6FFFFFFE7FFFFFFE8FFFFFFE9FFFFFFEAFFFFFFEBFFFFFFECFFFFFFEDFFFFFFEEFFFFFFEFFFFFFFF0FFFFFFF1FFFFFFF2FFFFFFF3FFFFFFF4FFFFFFF5FFFFFFF6FFFFFFF7FFFFFFF8FFFFFFF9FFFFFFFAFFFFFFFBFFFFFFFCFFFFFFFDFFFFFFFEFFFFFFFFFF03FFFF010101020101010202010102030101020401010205010102060101020701010208010102090101020A0101020B0101020C0101020D0101020E0101020F010102100101021101010212010102130101021401010215010102160101021701010218010102190101021A0101021B0101021C0101021D0101021E0101021F010102200101022101010222010102230101022401010225010102260101022701010228010102290101022A0101022B0101022C0101022D0101022E0101022F010102300101023101010232010102330101023401010235010102360101023701010238010102390101023A0101023B0101023C0101023D0101023E0101023F010101010101010101010101010105F51ACB7400"
+    },
+    "next6": {
+      "dir": "D>H",
+      "kind": 17,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 6,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10900000067000000000000000C00",
+      "crc_le": "6D5621BA",
+      "wire_hex": "0006564C0211160101120102030405060708090A0B0C0D0E0F10060101010101010A587DEF405AAD2EA10901010267010101010101020C056D5621BA00"
+    },
+    "new6": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 6,
+      "seq": 1,
+      "payload_hex": "6800000000000000F1490200000000000000003F",
+      "crc_le": "5D59F785",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F1006010102010101026801010101010104F1490201010101010101063F5D59F78500"
+    },
+    "skipB": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 2,
+      "payload_hex": "6700000000000000A1860100000000000000803E",
+      "crc_le": "57C833EB",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F1001010102020101026701010101010104A1860101010101010107803E57C833EB00"
+    },
+    "earlierTime": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 2,
+      "payload_hex": "660000000000000000000000000000000000003F",
+      "crc_le": "0434AF4E",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F100101010202010102660101010101010101010101010101010101063F0434AF4E00"
+    },
+    "firstZero": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 1,
+      "payload_hex": "650000000000000000000000000000000000003F",
+      "crc_le": "A01D57DC",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F100101010201010102650101010101010101010101010101010101063FA01D57DC00"
+    },
+    "pub11": {
+      "dir": "D>H",
+      "kind": 17,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10B00000000000000000000000C00",
+      "crc_le": "1CDBFC22",
+      "wire_hex": "0006564C0211160101120102030405060708090A0B0C0D0E0F10010101010101010A587DEF405AAD2EA10B01010101010101010101020C051CDBFC2200"
+    }
+  },
+  "cases": [
+    {
+      "id": "R1a",
+      "mode": "D",
+      "pre": "none",
+      "setup": "D emits offer 1. Its first byte is accepted at 0.",
+      "steps": [
+        [
+          0,
+          "tx",
+          "hello1",
+          "Start offer deadline at 0."
+        ],
+        [
+          250,
+          "tx",
+          "hello1",
+          "Same offer."
+        ],
+        [
+          500,
+          "tx",
+          "hello1",
+          "Same offer."
+        ],
+        [
+          750,
+          "tx",
+          "hello2",
+          "Expire 1 first."
+        ],
+        [
+          750,
+          "rx",
+          "select1",
+          "WrongOffer. Do not send ready1."
+        ],
+        [
+          751,
+          "rx",
+          "select2",
+          "Consume offer 2."
+        ],
+        [
+          751,
+          "tx",
+          "ready2",
+          "Session 2 up."
+        ]
+      ]
+    },
+    {
+      "id": "R1b",
+      "mode": "pair",
+      "pre": "none",
+      "setup": "Lose only the first READY. Force offer and session seeds 1 then 2. Publisher 9 has acquired 102 by the next OPEN.",
+      "steps": [
+        [
+          0,
+          "tx",
+          "hello1",
+          "Offer 1."
+        ],
+        [
+          0,
+          "tx",
+          "select1",
+          "H waits for matching READY."
+        ],
+        [
+          0,
+          "lost",
+          "ready1",
+          "D up. H sends neither BEAT nor OPEN."
+        ],
+        [
+          250,
+          "tx",
+          "beatD1",
+          "Ignored by H."
+        ],
+        [
+          500,
+          "tx",
+          "beatD2",
+          "Ignored by H."
+        ],
+        [
+          749,
+          "tick",
+          null,
+          "H waiting. D has received nothing since SELECT."
+        ],
+        [
+          750,
+          "tx",
+          "hello2",
+          "Both expire before any heartbeat. D offers 2."
+        ],
+        [
+          750,
+          "tx",
+          "select2",
+          "H chooses a new session."
+        ],
+        [
+          750,
+          "tx",
+          "ready2",
+          "Session 2 up."
+        ],
+        [
+          750,
+          "tx",
+          "open3",
+          "Retained reader triggers OPEN."
+        ],
+        [
+          750,
+          "tx",
+          "ok3",
+          "Waiting with cut 102."
+        ],
+        [
+          751,
+          "rx",
+          "ready1",
+          "Ignored."
+        ],
+        [
+          752,
+          "event",
+          null,
+          "D acquires and completes source 103."
+        ],
+        [
+          752,
+          "tx",
+          "C",
+          "Deliver C once."
+        ]
+      ]
+    },
+    {
+      "id": "R1c",
+      "mode": "D",
+      "pre": "up",
+      "setup": "Restart only Link. Boot and publisher owner survive.",
+      "steps": [
+        [
+          1,
+          "event",
+          null,
+          "Restart service with no pending I/O. Boot 7, last offer 1 and publisher 9 retained."
+        ],
+        [
+          1,
+          "tx",
+          "hello2",
+          "Offer 2."
+        ],
+        [
+          2,
+          "rx",
+          "select1",
+          "Reject delayed old offer."
+        ],
+        [
+          3,
+          "rx",
+          "select2",
+          "Consume 2."
+        ],
+        [
+          3,
+          "tx",
+          "ready2",
+          "Up. Offer 2 consumed."
+        ]
+      ]
+    },
+    {
+      "id": "R1d",
+      "mode": "H",
+      "pre": "none",
+      "setup": "Script D. Deliver a matching READY exactly at the H deadline.",
+      "steps": [
+        [
+          0,
+          "rx",
+          "hello1",
+          "Accept."
+        ],
+        [
+          0,
+          "tx",
+          "select1",
+          "Start 750 ms timer."
+        ],
+        [
+          740,
+          "rx",
+          "hello1",
+          "Do not postpone."
+        ],
+        [
+          750,
+          "rx",
+          "ready1",
+          "Timeout wins. No OPEN."
+        ],
+        [
+          751,
+          "rx",
+          "hello1",
+          "Offer 1 already attempted."
+        ],
+        [
+          752,
+          "rx",
+          "hello2",
+          "Accept new offer."
+        ],
+        [
+          752,
+          "tx",
+          "select2",
+          "Use a different session."
+        ]
+      ]
+    },
+    {
+      "id": "R2a",
+      "mode": "H",
+      "pre": "freshA",
+      "setup": "Single reader remains registered. D sends regular heartbeats and scripted replies.",
+      "steps": [
+        [
+          80,
+          "rx",
+          "left1",
+          "Retire stream 1 immediately. Demand persists."
+        ],
+        [
+          80,
+          "tx",
+          "close1",
+          "Close the retired stream."
+        ],
+        [
+          100,
+          "rx",
+          "closed1",
+          "Begin 250 ms wait."
+        ],
+        [
+          200,
+          "event",
+          null,
+          "Force one reader query failure. Demand remains known, sample remains stale."
+        ],
+        [
+          349,
+          "tick",
+          null,
+          "No OPEN."
+        ],
+        [
+          350,
+          "tx",
+          "open2",
+          "First eligible probe."
+        ],
+        [
+          360,
+          "rx",
+          "refused2",
+          "Unavailable. Retry at 610."
+        ],
+        [
+          609,
+          "tick",
+          null,
+          "No OPEN."
+        ],
+        [
+          610,
+          "tx",
+          "request3",
+          "New stream 3 without a recovery announcement."
+        ],
+        [
+          611,
+          "rx",
+          "recovered3",
+          "Publisher 11, cut 0. No old value."
+        ],
+        [
+          612,
+          "rx",
+          "B",
+          "Retired stream."
+        ],
+        [
+          613,
+          "rx",
+          "new3",
+          "Only new source 1 is delivered. Reset backoff."
+        ]
+      ]
+    },
+    {
+      "id": "R2b",
+      "mode": "H",
+      "pre": "freshA",
+      "setup": "D keeps refusing the authorized probe. Supply heartbeats. After the fifth refusal the last reader leaves.",
+      "steps": [
+        [
+          80,
+          "rx",
+          "left1",
+          "Retire stream 1 immediately. Demand persists."
+        ],
+        [
+          80,
+          "tx",
+          "close1",
+          "Close the retired stream."
+        ],
+        [
+          100,
+          "rx",
+          "closed1",
+          "Begin 250 ms wait."
+        ],
+        [
+          200,
+          "event",
+          null,
+          "Force one reader query failure. Demand remains known, sample remains stale."
+        ],
+        [
+          349,
+          "tick",
+          null,
+          "No OPEN."
+        ],
+        [
+          350,
+          "tx",
+          "open2",
+          "First eligible probe."
+        ],
+        [
+          360,
+          "rx",
+          "refused2",
+          "Unavailable. Retry at 610."
+        ],
+        [
+          610,
+          "tx",
+          "request3",
+          "Attempt 2."
+        ],
+        [
+          620,
+          "rx",
+          "refused3",
+          "Wait 500."
+        ],
+        [
+          1120,
+          "tx",
+          "request4",
+          "Attempt 3."
+        ],
+        [
+          1130,
+          "rx",
+          "refused4",
+          "Wait 1000."
+        ],
+        [
+          2130,
+          "tx",
+          "request5",
+          "Attempt 4."
+        ],
+        [
+          2140,
+          "rx",
+          "refused5",
+          "Wait 2000."
+        ],
+        [
+          4140,
+          "tx",
+          "request6",
+          "Attempt 5."
+        ],
+        [
+          4150,
+          "rx",
+          "refused6",
+          "Wait 2000 again."
+        ],
+        [
+          5000,
+          "event",
+          null,
+          "Last reader leaves. Cancel pending retry."
+        ],
+        [
+          6150,
+          "tick",
+          null,
+          "No OPEN."
+        ],
+        [
+          8200,
+          "tick",
+          null,
+          "No queued retry."
+        ]
+      ]
+    },
+    {
+      "id": "R2c",
+      "mode": "H",
+      "pre": "freshA",
+      "setup": "Reader stays registered through five refusals. D supplies periodic heartbeats.",
+      "steps": [
+        [
+          80,
+          "rx",
+          "left1",
+          "Retire stream 1 immediately. Demand persists."
+        ],
+        [
+          80,
+          "tx",
+          "close1",
+          "Close the retired stream."
+        ],
+        [
+          100,
+          "rx",
+          "closed1",
+          "Begin 250 ms wait."
+        ],
+        [
+          200,
+          "event",
+          null,
+          "Force one reader query failure. Demand remains known, sample remains stale."
+        ],
+        [
+          349,
+          "tick",
+          null,
+          "No OPEN."
+        ],
+        [
+          350,
+          "tx",
+          "open2",
+          "First eligible probe."
+        ],
+        [
+          360,
+          "rx",
+          "refused2",
+          "Unavailable. Retry at 610."
+        ],
+        [
+          610,
+          "tx",
+          "request3",
+          "Attempt 2."
+        ],
+        [
+          620,
+          "rx",
+          "refused3",
+          "Wait 500."
+        ],
+        [
+          1120,
+          "tx",
+          "request4",
+          "Attempt 3."
+        ],
+        [
+          1130,
+          "rx",
+          "refused4",
+          "Wait 1000."
+        ],
+        [
+          2130,
+          "tx",
+          "request5",
+          "Attempt 4."
+        ],
+        [
+          2140,
+          "rx",
+          "refused5",
+          "Wait 2000."
+        ],
+        [
+          4140,
+          "tx",
+          "request6",
+          "Attempt 5."
+        ],
+        [
+          4150,
+          "rx",
+          "refused6",
+          "Wait 2000 again."
+        ],
+        [
+          6149,
+          "tick",
+          null,
+          "No OPEN."
+        ],
+        [
+          6150,
+          "tx",
+          "request7",
+          "Still capped at 2000 after the fifth refusal."
+        ]
+      ]
+    },
+    {
+      "id": "R3a",
+      "mode": "H",
+      "pre": "up",
+      "setup": "Force a demand cycle. No DATA after the first OPENED. D then reports a smaller cut.",
+      "steps": [
+        [
+          0,
+          "tx",
+          "open1",
+          "Stream 1."
+        ],
+        [
+          1,
+          "rx",
+          "cut102",
+          "Store floor 102 now."
+        ],
+        [
+          2,
+          "event",
+          null,
+          "Last reader leaves."
+        ],
+        [
+          2,
+          "tx",
+          "close1",
+          "Keep floor."
+        ],
+        [
+          3,
+          "rx",
+          "closed1",
+          "No demand."
+        ],
+        [
+          4,
+          "event",
+          null,
+          "A reader returns."
+        ],
+        [
+          4,
+          "tx",
+          "open2",
+          "Stream 2."
+        ],
+        [
+          5,
+          "rx",
+          "rollback2",
+          "CutRollback. No binding. Keep floor 102."
+        ],
+        [
+          5,
+          "tx",
+          "release2",
+          "Close the peer slot."
+        ],
+        [
+          6,
+          "rx",
+          "at101",
+          "No delivery."
+        ],
+        [
+          7,
+          "rx",
+          "released2",
+          "Slot released. Delay further probes at least 250 ms."
+        ]
+      ]
+    },
+    {
+      "id": "R3b",
+      "mode": "H",
+      "pre": "up",
+      "setup": "An older publisher reappears on the same device, boot and topic. No DATA needed.",
+      "steps": [
+        [
+          0,
+          "tx",
+          "open1",
+          "Stream 1."
+        ],
+        [
+          1,
+          "rx",
+          "pub11",
+          "Remember 11."
+        ],
+        [
+          2,
+          "event",
+          null,
+          "Last reader leaves."
+        ],
+        [
+          2,
+          "tx",
+          "close1",
+          "Closing."
+        ],
+        [
+          3,
+          "rx",
+          "closed1",
+          "Closed."
+        ],
+        [
+          4,
+          "event",
+          null,
+          "Reader returns."
+        ],
+        [
+          4,
+          "tx",
+          "open2",
+          "Stream 2."
+        ],
+        [
+          5,
+          "rx",
+          "ok2",
+          "Publisher 9 is older than 11. Reject even with higher cut."
+        ],
+        [
+          5,
+          "tx",
+          "release2",
+          "Do not evict 11."
+        ],
+        [
+          6,
+          "rx",
+          "released2",
+          "No sample."
+        ]
+      ]
+    },
+    {
+      "id": "R4a",
+      "mode": "D",
+      "pre": "up",
+      "setup": "Publisher 9 completed sample 100. Tie-break acquisition and OPEN with one owner.",
+      "steps": [
+        [
+          1,
+          "event",
+          null,
+          "Take 101. Keep estimation pending."
+        ],
+        [
+          2,
+          "rx",
+          "open1",
+          "Snapshot includes 101."
+        ],
+        [
+          2,
+          "tx",
+          "cut101",
+          "cut 101."
+        ],
+        [
+          3,
+          "event",
+          null,
+          "Estimation 101 completes. It must not produce DATA."
+        ],
+        [
+          51,
+          "event",
+          null,
+          "Take and complete valid 102, time 50001, pitch -0.5."
+        ],
+        [
+          51,
+          "tx",
+          "afterCut",
+          "First DATA.seq 1, source 102."
+        ]
+      ]
+    },
+    {
+      "id": "R4b",
+      "mode": "D",
+      "pre": "up",
+      "setup": "Finish old work after replacing publisher 9 by 11. Topology is scripted.",
+      "steps": [
+        [
+          1,
+          "event",
+          null,
+          "Take 101 for publisher 9, estimate pending."
+        ],
+        [
+          2,
+          "rx",
+          "open1",
+          "Snapshot includes 101."
+        ],
+        [
+          2,
+          "tx",
+          "cut101",
+          "Waiting."
+        ],
+        [
+          3,
+          "event",
+          null,
+          "Publisher 9 removed."
+        ],
+        [
+          3,
+          "tx",
+          "left1",
+          "No old data."
+        ],
+        [
+          4,
+          "rx",
+          "close1",
+          "Accept close."
+        ],
+        [
+          4,
+          "tx",
+          "closed1",
+          "Free slot."
+        ],
+        [
+          200,
+          "event",
+          null,
+          "Create 11 for the same topic. No samples yet."
+        ],
+        [
+          254,
+          "rx",
+          "request3",
+          "Use fresh stream 3."
+        ],
+        [
+          254,
+          "tx",
+          "recovered3",
+          "Source 11."
+        ],
+        [
+          255,
+          "event",
+          null,
+          "Old estimate 101 completes. Drop. No effect on 11. Ignore stale fault notifications too."
+        ],
+        [
+          256,
+          "event",
+          null,
+          "Take and complete source 1 for 11."
+        ],
+        [
+          256,
+          "tx",
+          "new3",
+          "Only the new sample is sent."
+        ]
+      ]
+    },
+    {
+      "id": "R5a",
+      "mode": "D",
+      "pre": "up",
+      "setup": "Replay the same OPEN during a short write.",
+      "steps": [
+        [
+          0,
+          "rx",
+          "open1",
+          "Accept. cut 100. Reserve a slot."
+        ],
+        [
+          0,
+          "short",
+          "ok1",
+          "Deliver first 12 bytes. Stall."
+        ],
+        [
+          1,
+          "rx",
+          "open1",
+          "Ignore. No timer refresh, no new response, cut unchanged."
+        ],
+        [
+          2,
+          "finish",
+          "ok1",
+          "Finish the same 61-byte frame. One slot."
+        ]
+      ]
+    },
+    {
+      "id": "R5b",
+      "mode": "D",
+      "pre": "up",
+      "setup": "A different valid OPEN arrives during a short write. Both topics allowed.",
+      "steps": [
+        [
+          0,
+          "rx",
+          "open1",
+          "Accept. cut 100. Reserve a slot."
+        ],
+        [
+          0,
+          "short",
+          "ok1",
+          "Deliver first 12 bytes. Stall."
+        ],
+        [
+          1,
+          "rx",
+          "exampleOpen",
+          "Concurrent management violation. Drop session. No second binding. Cancel pending I/O before buffer reuse."
+        ]
+      ]
+    },
+    {
+      "id": "R5c",
+      "mode": "D",
+      "pre": "wait1",
+      "setup": "First CLOSE, then replay during short CLOSED and after release. Publisher 9 acquires through 102 just before open2.",
+      "steps": [
+        [
+          0,
+          "rx",
+          "close1",
+          "Start closing."
+        ],
+        [
+          0,
+          "short",
+          "closed1",
+          "First 12 bytes. Slot retained."
+        ],
+        [
+          1,
+          "rx",
+          "close1",
+          "Duplicate ignored."
+        ],
+        [
+          2,
+          "finish",
+          "closed1",
+          "Release slot only now."
+        ],
+        [
+          3,
+          "rx",
+          "open2",
+          "New slot, same topic. Cut 102."
+        ],
+        [
+          3,
+          "short",
+          "ok2",
+          "First 12 bytes."
+        ],
+        [
+          4,
+          "rx",
+          "close1",
+          "Old close ignored during a different transaction."
+        ],
+        [
+          5,
+          "finish",
+          "ok2",
+          "Session valid, one active slot."
+        ]
+      ]
+    },
+    {
+      "id": "R6a",
+      "mode": "pair",
+      "pre": "freshB",
+      "setup": "Seed freshB at 0 and set stream 1 last accepted and sent DATA.seq to FFFFFFFE. Both authorized readers persist. Management channel idle, two stream slots, same session with fresh stream IDs available above 5.",
+      "steps": [
+        [
+          0,
+          "tx",
+          "exampleOpen",
+          "Second authorized reader opens fixture/frame."
+        ],
+        [
+          0,
+          "tx",
+          "exampleOk",
+          "Occupy slots 1 and 5."
+        ],
+        [
+          1,
+          "event",
+          null,
+          "Acquire frame 1."
+        ],
+        [
+          1,
+          "tx",
+          "exampleData",
+          "First healthy sample."
+        ],
+        [
+          20,
+          "event",
+          null,
+          "Publisher 9 acquires 103. Transmit its last DATA.seq."
+        ],
+        [
+          20,
+          "tx",
+          "dataMax",
+          "Deliver 103 once. Keep D slot through CLOSED."
+        ],
+        [
+          20,
+          "tx",
+          "close1",
+          "D accepts the first close even after sending maximum seq."
+        ],
+        [
+          20,
+          "tx",
+          "closed1",
+          "Release stream 1."
+        ],
+        [
+          20,
+          "tx",
+          "request6",
+          "New stream 6 in same session."
+        ],
+        [
+          20,
+          "tx",
+          "next6",
+          "Publisher 9, cut 103."
+        ],
+        [
+          70,
+          "event",
+          null,
+          "Take and complete 104."
+        ],
+        [
+          70,
+          "tx",
+          "new6",
+          "New stream seq 1."
+        ],
+        [
+          110,
+          "event",
+          null,
+          "Acquire frame 2."
+        ],
+        [
+          110,
+          "tx",
+          "healthy2",
+          "Healthy stream 5 advances."
+        ],
+        [
+          210,
+          "event",
+          null,
+          "Acquire frame 3."
+        ],
+        [
+          210,
+          "tx",
+          "healthy3",
+          "Healthy stream 5 never closed."
+        ]
+      ]
+    },
+    {
+      "id": "R6b",
+      "mode": "pair",
+      "pre": "freshB",
+      "setup": "Seed freshB at 0 and set stream 1 last accepted and sent DATA.seq to FFFFFFFE. Both authorized readers persist. Management channel idle, two stream slots, same session with fresh stream IDs available above 5.",
+      "steps": [
+        [
+          0,
+          "tx",
+          "exampleOpen",
+          "Second authorized reader opens fixture/frame."
+        ],
+        [
+          0,
+          "tx",
+          "exampleOk",
+          "Occupy slots 1 and 5."
+        ],
+        [
+          1,
+          "event",
+          null,
+          "Acquire frame 1."
+        ],
+        [
+          1,
+          "tx",
+          "exampleData",
+          "First healthy sample."
+        ],
+        [
+          20,
+          "event",
+          null,
+          "Publisher 9 acquires 103. Transmit its last DATA.seq."
+        ],
+        [
+          20,
+          "lost",
+          "dataMax",
+          "Replace in transit by maxCorrupt. D retains closeable slot."
+        ],
+        [
+          20,
+          "rx",
+          "maxCorrupt",
+          "CRC error. Last accepted still B at 0."
+        ],
+        [
+          110,
+          "event",
+          null,
+          "Acquire frame 2."
+        ],
+        [
+          110,
+          "tx",
+          "healthy2",
+          "Healthy stream 5 advances."
+        ],
+        [
+          149,
+          "tick",
+          null,
+          "B still fresh."
+        ],
+        [
+          150,
+          "tx",
+          "close1",
+          "D accepts the first close even after sending maximum seq."
+        ],
+        [
+          150,
+          "tx",
+          "closed1",
+          "Release stream 1."
+        ],
+        [
+          150,
+          "tx",
+          "request6",
+          "New stream 6 in same session."
+        ],
+        [
+          150,
+          "tx",
+          "next6",
+          "Publisher 9, cut 103."
+        ],
+        [
+          151,
+          "event",
+          null,
+          "Take and complete 104."
+        ],
+        [
+          151,
+          "tx",
+          "new6",
+          "New stream seq 1."
+        ],
+        [
+          210,
+          "event",
+          null,
+          "Acquire frame 3."
+        ],
+        [
+          210,
+          "tx",
+          "healthy3",
+          "Healthy stream 5 never closed."
+        ]
+      ]
+    },
+    {
+      "id": "R7a",
+      "mode": "D",
+      "pre": "freshA",
+      "setup": "D captures a candidate at 0. Pause simulation time at 50001, advance monotonic time.",
+      "steps": [
+        [
+          0,
+          "event",
+          null,
+          "Take 102. Block output before first byte."
+        ],
+        [
+          49,
+          "short",
+          "B",
+          "Accept zero bytes. No DATA.seq consumed."
+        ],
+        [
+          50,
+          "event",
+          null,
+          "Make transport writable. Discard 102 before any write. DATA.seq 2 still available."
+        ],
+        [
+          51,
+          "event",
+          null,
+          "Resume simulation at 100001. Take valid 103."
+        ],
+        [
+          51,
+          "tx",
+          "skipB",
+          "Next transmitted DATA.seq 2. Source 103, no transport gap."
+        ]
+      ]
+    },
+    {
+      "id": "R7b",
+      "mode": "pair",
+      "pre": "freshA",
+      "setup": "Freeze simulated time after taking B. Keep local clocks running.",
+      "steps": [
+        [
+          0,
+          "event",
+          null,
+          "Take source 102."
+        ],
+        [
+          10,
+          "short",
+          "B",
+          "Accept 12 bytes. Reserve this frame and seq 2."
+        ],
+        [
+          11,
+          "event",
+          null,
+          "D sample becomes invalid. Queue INVALID. Do not splice bytes."
+        ],
+        [
+          12,
+          "finish",
+          "B",
+          "Finish original 59-byte B. It can be observed before INVALID."
+        ],
+        [
+          12,
+          "tx",
+          "invalid1",
+          "Immediately stale upon receipt."
+        ],
+        [
+          12,
+          "tx",
+          "close1",
+          "Close."
+        ],
+        [
+          12,
+          "tx",
+          "closed1",
+          "Free slot. No new OPEN before 262."
+        ]
+      ]
+    },
+    {
+      "id": "R7c",
+      "mode": "H",
+      "pre": "freshA",
+      "setup": "Strict regression, not equal time as in T04.",
+      "steps": [
+        [
+          1,
+          "rx",
+          "earlierTime",
+          "sample_us 0 after 1. OldTime. No state advance."
+        ],
+        [
+          2,
+          "rx",
+          "B",
+          "Accept. Gap 0."
+        ]
+      ]
+    },
+    {
+      "id": "R7d",
+      "mode": "H",
+      "pre": "wait1",
+      "setup": "No timestamp seen yet.",
+      "steps": [
+        [
+          1,
+          "rx",
+          "firstZero",
+          "sample_us 0 legal on first sample."
+        ],
+        [
+          2,
+          "rx",
+          "B",
+          "Accept strictly greater sample_us."
+        ]
+      ]
+    }
+  ]
+}

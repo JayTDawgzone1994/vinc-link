@@ -1,0 +1,15 @@
+# Host acceptance fixtures. A section selects an exported root.
+[GimbalState]
+
+[UserExampleItem]
+label=16
+
+[UserExampleFrame]
+note=64
+samples=128
+flags=32
+items=2
+items[].label=16
+groups=2
+groups[]=2
+groups[][].label=16

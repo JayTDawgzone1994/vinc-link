@@ -1,0 +1,2 @@
+docs/vectors/*.json -text
+*.py text eol=lf

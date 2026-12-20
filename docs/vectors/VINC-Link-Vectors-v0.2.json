@@ -1,0 +1,1550 @@
+{
+  "format": "VINC-Link-Review-0.2",
+  "host_fixture": {
+    "name": "GimbalState",
+    "topic": "gimbal/state",
+    "period_ms": 50,
+    "stale_ms": 150,
+    "tx_age_max_exclusive_ms": 50,
+    "partial_ms": 200,
+    "heartbeat_ms": 250,
+    "offline_ms": 750,
+    "max_raw": 1024,
+    "rx_host": 1024,
+    "rx_device": 1024,
+    "max_control_raw": 128,
+    "control_reply_timeout_ms": 750,
+    "initial_sample_timeout_ms": 750,
+    "tx_frame_timeout_ms": 200,
+    "max_streams": 2,
+    "tx_queues": {
+      "control_slots": 1,
+      "data_slots": 1
+    },
+    "offer_ms": 250,
+    "handshake_ms": 750,
+    "harness": "H=desktop D=device. Values are synthetic. Lists are ordered [time_ms, input_or_event, expected_observation]. At equal times tick first. Do not infer unlisted inbound traffic. reset=isolated case. A and B and C are delivery labels. Precondition frames finish at t=0 before the first step. !drop is physical disconnect. !query reads status without refreshing timers. !tick advances deadlines. + concatenates full byte strings, including delimiters. Only listed frames cross the link.",
+    "timing": "Receiver monotonic times, milliseconds. Each direction is an injected input at the named receiving endpoint. Outbound commands can be prepared earlier. No live device, mandatory sample cadence or bus scheduling in these cases. Each case checks endpoint observations, not a joint live scheduler. The harness submits management transactions explicitly only at listed requests, ignoring delayed or duplicate frames. No auto-reopen during a trace."
+  },
+  "crc_check": "E3069283",
+  "schema_hash": {
+    "GimbalState": "A12EAD5A40EF7D58",
+    "UserExampleItem": "FFCFB6DD9D79AF44",
+    "UserExampleFrame": "EE2E1EF8861261F5"
+  },
+  "body_hex": {
+    "A": "01000000000000000000003F",
+    "Aneg": "0807060504030201000000BF",
+    "B": "51C3000000000000000000BF",
+    "C": "A1860100000000000000803E",
+    "Item32": "49000000000000000000E0BF10000000000102030405060708090A0B0C0D0E0F",
+    "samples128": "01000000000000000000000080000000C0FFFFFFC1FFFFFFC2FFFFFFC3FFFFFFC4FFFFFFC5FFFFFFC6FFFFFFC7FFFFFFC8FFFFFFC9FFFFFFCAFFFFFFCBFFFFFFCCFFFFFFCDFFFFFFCEFFFFFFCFFFFFFFD0FFFFFFD1FFFFFFD2FFFFFFD3FFFFFFD4FFFFFFD5FFFFFFD6FFFFFFD7FFFFFFD8FFFFFFD9FFFFFFDAFFFFFFDBFFFFFFDCFFFFFFDDFFFFFFDEFFFFFFDFFFFFFFE0FFFFFFE1FFFFFFE2FFFFFFE3FFFFFFE4FFFFFFE5FFFFFFE6FFFFFFE7FFFFFFE8FFFFFFE9FFFFFFEAFFFFFFEBFFFFFFECFFFFFFEDFFFFFFEEFFFFFFEFFFFFFFF0FFFFFFF1FFFFFFF2FFFFFFF3FFFFFFF4FFFFFFF5FFFFFFF6FFFFFFF7FFFFFFF8FFFFFFF9FFFFFFFAFFFFFFFBFFFFFFFCFFFFFFFDFFFFFFFEFFFFFFFFFFFFFF000000000100000002000000030000000400000005000000060000000700000008000000090000000A0000000B0000000C0000000D0000000E0000000F000000100000001100000012000000130000001400000015000000160000001700000018000000190000001A0000001B0000001C0000001D0000001E0000001F000000200000002100000022000000230000002400000025000000260000002700000028000000290000002A0000002B0000002C0000002D0000002E0000002F000000300000003100000032000000330000003400000035000000360000003700000038000000390000003A0000003B0000003C0000003D0000003E0000003F000000000000000000000000000000",
+    "samples129": "01000000000000000000000081000000C0FFFFFFC1FFFFFFC2FFFFFFC3FFFFFFC4FFFFFFC5FFFFFFC6FFFFFFC7FFFFFFC8FFFFFFC9FFFFFFCAFFFFFFCBFFFFFFCCFFFFFFCDFFFFFFCEFFFFFFCFFFFFFFD0FFFFFFD1FFFFFFD2FFFFFFD3FFFFFFD4FFFFFFD5FFFFFFD6FFFFFFD7FFFFFFD8FFFFFFD9FFFFFFDAFFFFFFDBFFFFFFDCFFFFFFDDFFFFFFDEFFFFFFDFFFFFFFE0FFFFFFE1FFFFFFE2FFFFFFE3FFFFFFE4FFFFFFE5FFFFFFE6FFFFFFE7FFFFFFE8FFFFFFE9FFFFFFEAFFFFFFEBFFFFFFECFFFFFFEDFFFFFFEEFFFFFFEFFFFFFFF0FFFFFFF1FFFFFFF2FFFFFFF3FFFFFFF4FFFFFFF5FFFFFFF6FFFFFFF7FFFFFFF8FFFFFFF9FFFFFFFAFFFFFFFBFFFFFFFCFFFFFFFDFFFFFFFEFFFFFFFFFFFFFF000000000100000002000000030000000400000005000000060000000700000008000000090000000A0000000B0000000C0000000D0000000E0000000F000000100000001100000012000000130000001400000015000000160000001700000018000000190000001A0000001B0000001C0000001D0000001E0000001F000000200000002100000022000000230000002400000025000000260000002700000028000000290000002A0000002B0000002C0000002D0000002E0000002F000000300000003100000032000000330000003400000035000000360000003700000038000000390000003A0000003B0000003C0000003D0000003E0000003F00000040000000000000000000000000000000",
+    "all836": "010000000000000040000000000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F80000000C0FFFFFFC1FFFFFFC2FFFFFFC3FFFFFFC4FFFFFFC5FFFFFFC6FFFFFFC7FFFFFFC8FFFFFFC9FFFFFFCAFFFFFFCBFFFFFFCCFFFFFFCDFFFFFFCEFFFFFFCFFFFFFFD0FFFFFFD1FFFFFFD2FFFFFFD3FFFFFFD4FFFFFFD5FFFFFFD6FFFFFFD7FFFFFFD8FFFFFFD9FFFFFFDAFFFFFFDBFFFFFFDCFFFFFFDDFFFFFFDEFFFFFFDFFFFFFFE0FFFFFFE1FFFFFFE2FFFFFFE3FFFFFFE4FFFFFFE5FFFFFFE6FFFFFFE7FFFFFFE8FFFFFFE9FFFFFFEAFFFFFFEBFFFFFFECFFFFFFEDFFFFFFEEFFFFFFEFFFFFFFF0FFFFFFF1FFFFFFF2FFFFFFF3FFFFFFF4FFFFFFF5FFFFFFF6FFFFFFF7FFFFFFF8FFFFFFF9FFFFFFFAFFFFFFFBFFFFFFFCFFFFFFFDFFFFFFFEFFFFFFFFFFFFFF000000000100000002000000030000000400000005000000060000000700000008000000090000000A0000000B0000000C0000000D0000000E0000000F000000100000001100000012000000130000001400000015000000160000001700000018000000190000001A0000001B0000001C0000001D0000001E0000001F000000200000002100000022000000230000002400000025000000260000002700000028000000290000002A0000002B0000002C0000002D0000002E0000002F000000300000003100000032000000330000003400000035000000360000003700000038000000390000003A0000003B0000003C0000003D0000003E0000003F0000002000000000010001000100010001000100010001000100010001000100010001000100010200000049000000000000000000E0BF10000000000102030405060708090A0B0C0D0E0F49000000000000000000E0BF10000000000102030405060708090A0B0C0D0E0F020000000200000049000000000000000000E0BF10000000000102030405060708090A0B0C0D0E0F49000000000000000000E0BF10000000000102030405060708090A0B0C0D0E0F0200000049000000000000000000E0BF10000000000102030405060708090A0B0C0D0E0F49000000000000000000E0BF10000000000102030405060708090A0B0C0D0E0F",
+    "badBool": "0100000000000000000000000000000001000000020000000000000000",
+    "badNested": "010000000000000000000000000000000000000000000000010000000300000049000000000000000000E0BF10000000000102030405060708090A0B0C0D0E0F49000000000000000000E0BF10000000000102030405060708090A0B0C0D0E0F49000000000000000000E0BF10000000000102030405060708090A0B0C0D0E0F",
+    "badLabel": "01000000000000000000000000000000000000000100000049000000000000000000E0BF11000000000102030405060708090A0B0C0D0E0F1000000000",
+    "badStr": "010000000000000041000000000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F4000000000000000000000000000000000",
+    "badCount": "010000000000000000000000FFFFFFFF"
+  },
+  "body_expect": {
+    "A": "accept",
+    "Aneg": "accept in place of A",
+    "B": "accept",
+    "C": "accept",
+    "Item32": "accept",
+    "samples128": "accept",
+    "samples129": "reject samples",
+    "all836": "accept",
+    "badBool": "reject flags[0]",
+    "badNested": "reject groups[0] length 3",
+    "badLabel": "reject items[0].label",
+    "badStr": "reject note",
+    "badCount": "reject samples length before allocation"
+  },
+  "preconditions": {
+    "none": "New link. No selected session.",
+    "up": [
+      "hello1",
+      "select1",
+      "ready1"
+    ],
+    "wait1": [
+      "up",
+      "open1",
+      "ok1"
+    ],
+    "freshA": [
+      "wait1",
+      "A"
+    ],
+    "freshB": [
+      "freshA",
+      "B"
+    ],
+    "wait2": [
+      "freshB",
+      "close1",
+      "closed1",
+      "open2",
+      "ok2"
+    ],
+    "wait3": [
+      "freshB",
+      "!drop",
+      "hello2",
+      "select2",
+      "ready2",
+      "open3",
+      "ok3"
+    ],
+    "wait4": [
+      "freshB",
+      "!drop",
+      "hello3",
+      "select3",
+      "ready3",
+      "open4",
+      "ok4"
+    ],
+    "fixture": [
+      "up",
+      "exampleOpen",
+      "exampleOk"
+    ],
+    "beatLimit": "up, fixture seeds the last accepted D>H heartbeat seq at 4294967294",
+    "dataLimit": "freshB, fixture seeds the last accepted DATA seq for stream 1 at 4294967294"
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "pre": "none",
+      "steps": [
+        [
+          0,
+          "unknown",
+          "ProbeOnly"
+        ],
+        [
+          1,
+          "hello1",
+          "Offer"
+        ],
+        [
+          2,
+          "select1",
+          "Selected"
+        ],
+        [
+          3,
+          "ready1",
+          "Up"
+        ],
+        [
+          4,
+          "open1",
+          "Pending"
+        ],
+        [
+          5,
+          "ok1",
+          "Waiting"
+        ],
+        [
+          6,
+          "A",
+          "Deliver:A"
+        ]
+      ]
+    },
+    {
+      "id": "T02",
+      "pre": "wait1",
+      "steps": [
+        [
+          0,
+          "A",
+          "Deliver:A"
+        ],
+        [
+          5,
+          "cut",
+          "Partial"
+        ],
+        [
+          6,
+          "badSize",
+          "Truncated rejected at leading 00, badSize rejected separately, keep A"
+        ],
+        [
+          10,
+          "badCrc",
+          "CRC, keep A"
+        ],
+        [
+          50,
+          "B",
+          "Deliver:B"
+        ],
+        [
+          60,
+          "!drop",
+          "Offline"
+        ],
+        [
+          61,
+          "hello2",
+          "Offer"
+        ],
+        [
+          62,
+          "select2",
+          "Selected"
+        ],
+        [
+          63,
+          "ready2",
+          "Up"
+        ],
+        [
+          64,
+          "open3",
+          "Pending"
+        ],
+        [
+          65,
+          "ok3",
+          "Waiting"
+        ],
+        [
+          66,
+          "B",
+          "WrongSession"
+        ],
+        [
+          67,
+          "A",
+          "WrongSession despite same stream and seq"
+        ],
+        [
+          110,
+          "C",
+          "Deliver:C"
+        ]
+      ]
+    },
+    {
+      "id": "T03",
+      "pre": "freshA",
+      "steps": [
+        [
+          1,
+          "badCrc+B",
+          "CRC then Deliver:B"
+        ]
+      ]
+    },
+    {
+      "id": "T04",
+      "pre": "freshA",
+      "steps": [
+        [
+          1,
+          "A",
+          "Duplicate"
+        ],
+        [
+          2,
+          "repeatSource",
+          "OldSource"
+        ],
+        [
+          3,
+          "badTime",
+          "OldTime"
+        ],
+        [
+          4,
+          "badPitch",
+          "Range"
+        ],
+        [
+          5,
+          "badNaN",
+          "Nonfinite"
+        ],
+        [
+          6,
+          "badLen",
+          "Length"
+        ],
+        [
+          7,
+          "badFlags",
+          "Flags"
+        ],
+        [
+          8,
+          "badVersion",
+          "Version"
+        ],
+        [
+          9,
+          "unknownKind",
+          "Kind"
+        ],
+        [
+          10,
+          "seqZero",
+          "SequenceZero"
+        ],
+        [
+          11,
+          "wrongDirection",
+          "Direction"
+        ],
+        [
+          50,
+          "B",
+          "Deliver:B, gap=0"
+        ]
+      ]
+    },
+    {
+      "id": "T05",
+      "pre": "freshA",
+      "steps": [
+        [
+          50,
+          "gap",
+          "Deliver:C, gap=1"
+        ],
+        [
+          51,
+          "B",
+          "LateSeq"
+        ],
+        [
+          52,
+          "gap",
+          "Duplicate"
+        ]
+      ]
+    },
+    {
+      "id": "T06",
+      "pre": "freshA",
+      "steps": [
+        [
+          100,
+          "cut",
+          "Partial"
+        ],
+        [
+          149,
+          "!tick",
+          "Fresh:A"
+        ],
+        [
+          150,
+          "!tick",
+          "Stale, stream 1 retired"
+        ],
+        [
+          160,
+          "end",
+          "RetiredStream"
+        ],
+        [
+          161,
+          "close1",
+          "Closing"
+        ],
+        [
+          162,
+          "closed1",
+          "Closed"
+        ],
+        [
+          163,
+          "open2",
+          "Pending"
+        ],
+        [
+          164,
+          "ok2",
+          "Waiting"
+        ],
+        [
+          165,
+          "oldSample2",
+          "AtCut"
+        ],
+        [
+          190,
+          "C2",
+          "Deliver:C"
+        ]
+      ]
+    },
+    {
+      "id": "T07",
+      "pre": "freshA",
+      "steps": [
+        [
+          100,
+          "cut",
+          "Partial"
+        ],
+        [
+          149,
+          "!tick",
+          "Fresh:A, still partial"
+        ],
+        [
+          150,
+          "!tick",
+          "Stale"
+        ],
+        [
+          299,
+          "!tick",
+          "Partial"
+        ],
+        [
+          300,
+          "end",
+          "PartialTimeout then discard until 00"
+        ],
+        [
+          301,
+          "beatD1",
+          "Heartbeat accepted, no sample"
+        ]
+      ]
+    },
+    {
+      "id": "T08",
+      "pre": "freshA",
+      "steps": [
+        [
+          149,
+          "A",
+          "Duplicate"
+        ],
+        [
+          150,
+          "B",
+          "Stale before input, B retired"
+        ],
+        [
+          151,
+          "!tick",
+          "No delivery"
+        ]
+      ]
+    },
+    {
+      "id": "T09",
+      "pre": "up",
+      "steps": [
+        [
+          250,
+          "beatD1",
+          "Up"
+        ],
+        [
+          500,
+          "beatD1",
+          "Duplicate"
+        ],
+        [
+          999,
+          "!tick",
+          "Up"
+        ],
+        [
+          1000,
+          "beatD2",
+          "Offline before input"
+        ]
+      ]
+    },
+    {
+      "id": "T10",
+      "pre": "wait2",
+      "steps": [
+        [
+          1,
+          "close1",
+          "Old close ignored by D"
+        ],
+        [
+          2,
+          "closed1",
+          "Late ack ignored by H"
+        ],
+        [
+          3,
+          "ok1",
+          "Late ack ignored by H"
+        ],
+        [
+          4,
+          "invalid1",
+          "Old invalidation ignored"
+        ],
+        [
+          5,
+          "B",
+          "RetiredStream"
+        ],
+        [
+          6,
+          "oldSample2",
+          "AtCut"
+        ],
+        [
+          7,
+          "C2",
+          "Deliver:C"
+        ]
+      ]
+    },
+    {
+      "id": "T11",
+      "pre": "wait3",
+      "steps": [
+        [
+          0,
+          "ready1",
+          "WrongSession"
+        ],
+        [
+          1,
+          "close1",
+          "WrongSession"
+        ],
+        [
+          2,
+          "invalid1",
+          "WrongSession"
+        ],
+        [
+          3,
+          "oldSample3",
+          "AtCut"
+        ],
+        [
+          4,
+          "C",
+          "Deliver:C"
+        ]
+      ]
+    },
+    {
+      "id": "T12",
+      "pre": "wait4",
+      "steps": [
+        [
+          0,
+          "A",
+          "WrongSession"
+        ],
+        [
+          1,
+          "Cboot",
+          "Deliver:boot8, source 1 accepted"
+        ]
+      ]
+    },
+    {
+      "id": "T13",
+      "pre": "freshA",
+      "steps": [
+        [
+          10,
+          "invalid1",
+          "Stale immediately"
+        ],
+        [
+          11,
+          "B",
+          "RetiredStream"
+        ]
+      ]
+    },
+    {
+      "id": "T14",
+      "pre": "freshA",
+      "steps": [
+        [
+          1,
+          "denySchemaReq",
+          "Request stream 3"
+        ],
+        [
+          2,
+          "denySchema",
+          "Schema mismatch only stream 3"
+        ],
+        [
+          3,
+          "denyCapacityReq",
+          "Request stream 4"
+        ],
+        [
+          4,
+          "denyCapacity",
+          "Insufficient body capacity only stream 4"
+        ],
+        [
+          50,
+          "B",
+          "Deliver:B on stream 1"
+        ]
+      ]
+    },
+    {
+      "id": "T15",
+      "pre": "fixture",
+      "steps": [
+        [
+          0,
+          "exampleData",
+          "Accept 836"
+        ],
+        [
+          1,
+          "exampleOver",
+          "Reject 129, retain prior body"
+        ]
+      ]
+    },
+    {
+      "id": "T16",
+      "pre": "freshA",
+      "steps": [
+        [
+          1,
+          "encodedOver+decodedOver+cobs+short+noCode+B",
+          "Four errors then Deliver:B"
+        ]
+      ]
+    },
+    {
+      "id": "T17",
+      "pre": "wait1",
+      "steps": [
+        [
+          250,
+          "beatD1",
+          "Waiting"
+        ],
+        [
+          500,
+          "beatD2",
+          "Waiting"
+        ],
+        [
+          749,
+          "!tick",
+          "Waiting"
+        ],
+        [
+          750,
+          "A",
+          "FirstSampleTimeout, stream retired, session up"
+        ]
+      ]
+    },
+    {
+      "id": "T18",
+      "pre": "none",
+      "steps": [
+        [
+          0,
+          "hello2",
+          "Offer"
+        ],
+        [
+          1,
+          "select1",
+          "WrongOffer"
+        ],
+        [
+          2,
+          "select2",
+          "Selected"
+        ],
+        [
+          3,
+          "ready1",
+          "WrongSession"
+        ],
+        [
+          4,
+          "ready2",
+          "Up"
+        ]
+      ]
+    },
+    {
+      "id": "T19",
+      "pre": "wait1",
+      "steps": [
+        [
+          0,
+          "Aneg",
+          "Deliver:negative high timestamp"
+        ]
+      ]
+    },
+    {
+      "id": "T20",
+      "pre": "up",
+      "steps": [
+        [
+          0,
+          "open1",
+          "Pending"
+        ],
+        [
+          250,
+          "beatD1",
+          "Pending"
+        ],
+        [
+          500,
+          "beatD2",
+          "Pending"
+        ],
+        [
+          750,
+          "ok1",
+          "ControlTimeout before ack, session discarded"
+        ]
+      ]
+    },
+    {
+      "id": "T21",
+      "pre": "beatLimit",
+      "steps": [
+        [
+          1,
+          "beatMax",
+          "Last heartbeat, retire session before wrap"
+        ],
+        [
+          2,
+          "beatD1",
+          "Old session ignored"
+        ]
+      ]
+    },
+    {
+      "id": "T22",
+      "pre": "dataLimit",
+      "steps": [
+        [
+          1,
+          "dataMax",
+          "Deliver:C once, retire stream before wrap"
+        ],
+        [
+          2,
+          "A",
+          "RetiredStream"
+        ]
+      ]
+    },
+    {
+      "id": "T23",
+      "pre": "freshA",
+      "steps": [
+        [
+          100,
+          "beatD1",
+          "Still fresh"
+        ],
+        [
+          149,
+          "!query",
+          "Fresh:A"
+        ],
+        [
+          150,
+          "!tick",
+          "Stale"
+        ],
+        [
+          151,
+          "close1",
+          "Closing, stale"
+        ],
+        [
+          152,
+          "closed1",
+          "Closed, stale"
+        ],
+        [
+          250,
+          "beatD2",
+          "Session up, sample stale"
+        ],
+        [
+          999,
+          "!tick",
+          "Session up"
+        ],
+        [
+          1000,
+          "!tick",
+          "Offline"
+        ]
+      ]
+    },
+    {
+      "id": "T24",
+      "pre": "up",
+      "steps": [
+        [
+          0,
+          "open1",
+          "Pending"
+        ],
+        [
+          1,
+          "ok1",
+          "Waiting"
+        ],
+        [
+          2,
+          "A",
+          "Deliver:A"
+        ],
+        [
+          3,
+          "open1",
+          "Old stream id, no second binding"
+        ],
+        [
+          4,
+          "ok1",
+          "Unexpected ack ignored"
+        ],
+        [
+          50,
+          "B",
+          "Deliver:B"
+        ]
+      ]
+    }
+  ],
+  "frames": {
+    "hello1": {
+      "dir": "D>H",
+      "kind": 1,
+      "session": "00000000000000000000000000000000",
+      "stream": 0,
+      "seq": 0,
+      "payload_hex": "A1A2A3A4A5A6A7A8A9AAABAC070000000000000001000000000000000202010100040200",
+      "crc_le": "3357FA17",
+      "wire_hex": "0006564C02012401010101010101010101010101010101010101010101010101010EA1A2A3A4A5A6A7A8A9AAABAC0701010101010102010101010101010502020101030402053357FA1700"
+    },
+    "select1": {
+      "dir": "H>D",
+      "kind": 2,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 0,
+      "seq": 0,
+      "payload_hex": "A1A2A3A4A5A6A7A8A9AAABAC0700000000000000010000000000000001010004",
+      "crc_le": "E4F5C022",
+      "wire_hex": "0006564C0202200101110102030405060708090A0B0C0D0E0F10010101010101010EA1A2A3A4A5A6A7A8A9AAABAC0701010101010102010101010101010301010604E4F5C02200"
+    },
+    "ready1": {
+      "dir": "D>H",
+      "kind": 3,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 0,
+      "seq": 0,
+      "payload_hex": "",
+      "crc_le": "B05B158B",
+      "wire_hex": "0005564C0203010101110102030405060708090A0B0C0D0E0F100101010101010105B05B158B00"
+    },
+    "hello2": {
+      "dir": "D>H",
+      "kind": 1,
+      "session": "00000000000000000000000000000000",
+      "stream": 0,
+      "seq": 0,
+      "payload_hex": "A1A2A3A4A5A6A7A8A9AAABAC070000000000000002000000000000000202010100040200",
+      "crc_le": "C0370204",
+      "wire_hex": "0006564C02012401010101010101010101010101010101010101010101010101010EA1A2A3A4A5A6A7A8A9AAABAC070101010101010202010101010101050202010103040205C037020400"
+    },
+    "select2": {
+      "dir": "H>D",
+      "kind": 2,
+      "session": "1112131415161718191A1B1C1D1E1F20",
+      "stream": 0,
+      "seq": 0,
+      "payload_hex": "A1A2A3A4A5A6A7A8A9AAABAC0700000000000000020000000000000001010004",
+      "crc_le": "BC0BC0A2",
+      "wire_hex": "0006564C0202200101111112131415161718191A1B1C1D1E1F20010101010101010EA1A2A3A4A5A6A7A8A9AAABAC0701010101010102020101010101010301010604BC0BC0A200"
+    },
+    "ready2": {
+      "dir": "D>H",
+      "kind": 3,
+      "session": "1112131415161718191A1B1C1D1E1F20",
+      "stream": 0,
+      "seq": 0,
+      "payload_hex": "",
+      "crc_le": "FCE147EE",
+      "wire_hex": "0005564C0203010101111112131415161718191A1B1C1D1E1F200101010101010105FCE147EE00"
+    },
+    "hello3": {
+      "dir": "D>H",
+      "kind": 1,
+      "session": "00000000000000000000000000000000",
+      "stream": 0,
+      "seq": 0,
+      "payload_hex": "A1A2A3A4A5A6A7A8A9AAABAC080000000000000001000000000000000202010100040200",
+      "crc_le": "CF3802FE",
+      "wire_hex": "0006564C02012401010101010101010101010101010101010101010101010101010EA1A2A3A4A5A6A7A8A9AAABAC080101010101010201010101010101050202010103040205CF3802FE00"
+    },
+    "select3": {
+      "dir": "H>D",
+      "kind": 2,
+      "session": "2122232425262728292A2B2C2D2E2F30",
+      "stream": 0,
+      "seq": 0,
+      "payload_hex": "A1A2A3A4A5A6A7A8A9AAABAC0800000000000000010000000000000001010004",
+      "crc_le": "A1A9CC4F",
+      "wire_hex": "0006564C0202200101112122232425262728292A2B2C2D2E2F30010101010101010EA1A2A3A4A5A6A7A8A9AAABAC0801010101010102010101010101010301010604A1A9CC4F00"
+    },
+    "ready3": {
+      "dir": "D>H",
+      "kind": 3,
+      "session": "2122232425262728292A2B2C2D2E2F30",
+      "stream": 0,
+      "seq": 0,
+      "payload_hex": "",
+      "crc_le": "A5167290",
+      "wire_hex": "0005564C0203010101112122232425262728292A2B2C2D2E2F300101010101010105A516729000"
+    },
+    "unknown": {
+      "dir": "D>H",
+      "kind": 1,
+      "session": "00000000000000000000000000000000",
+      "stream": 0,
+      "seq": 0,
+      "payload_hex": "000000000000000000000000000000000000000001000000000000000101010100040200",
+      "crc_le": "0B6AF4EB",
+      "wire_hex": "0006564C0201240101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010102010101010101010501010101030402050B6AF4EB00"
+    },
+    "beatH1": {
+      "dir": "H>D",
+      "kind": 4,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 0,
+      "seq": 1,
+      "payload_hex": "",
+      "crc_le": "116D8B9A",
+      "wire_hex": "0005564C0204010101110102030405060708090A0B0C0D0E0F100101010201010105116D8B9A00"
+    },
+    "beatD1": {
+      "dir": "D>H",
+      "kind": 4,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 0,
+      "seq": 1,
+      "payload_hex": "",
+      "crc_le": "116D8B9A",
+      "wire_hex": "0005564C0204010101110102030405060708090A0B0C0D0E0F100101010201010105116D8B9A00"
+    },
+    "beatH2": {
+      "dir": "H>D",
+      "kind": 4,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 0,
+      "seq": 2,
+      "payload_hex": "",
+      "crc_le": "28E4A9F8",
+      "wire_hex": "0005564C0204010101110102030405060708090A0B0C0D0E0F10010101020201010528E4A9F800"
+    },
+    "beatD2": {
+      "dir": "D>H",
+      "kind": 4,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 0,
+      "seq": 2,
+      "payload_hex": "",
+      "crc_le": "28E4A9F8",
+      "wire_hex": "0005564C0204010101110102030405060708090A0B0C0D0E0F10010101020201010528E4A9F800"
+    },
+    "beatH3": {
+      "dir": "H>D",
+      "kind": 4,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 0,
+      "seq": 3,
+      "payload_hex": "",
+      "crc_le": "904EEC25",
+      "wire_hex": "0005564C0204010101110102030405060708090A0B0C0D0E0F100101010203010105904EEC2500"
+    },
+    "beatD3": {
+      "dir": "D>H",
+      "kind": 4,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 0,
+      "seq": 3,
+      "payload_hex": "",
+      "crc_le": "904EEC25",
+      "wire_hex": "0005564C0204010101110102030405060708090A0B0C0D0E0F100101010203010105904EEC2500"
+    },
+    "open1": {
+      "dir": "H>D",
+      "kind": 16,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10C000C67696D62616C2F7374617465",
+      "crc_le": "3478B99D",
+      "wire_hex": "0006564C0210170101120102030405060708090A0B0C0D0E0F10010101010101010A587DEF405AAD2EA10C120C67696D62616C2F73746174653478B99D00"
+    },
+    "ok1": {
+      "dir": "D>H",
+      "kind": 17,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10900000064000000000000000C00",
+      "crc_le": "4C6B178A",
+      "wire_hex": "0006564C0211160101120102030405060708090A0B0C0D0E0F10010101010101010A587DEF405AAD2EA10901010264010101010101020C054C6B178A00"
+    },
+    "open2": {
+      "dir": "H>D",
+      "kind": 16,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 2,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10C000C67696D62616C2F7374617465",
+      "crc_le": "A3D95014",
+      "wire_hex": "0006564C0210170101120102030405060708090A0B0C0D0E0F10020101010101010A587DEF405AAD2EA10C120C67696D62616C2F7374617465A3D9501400"
+    },
+    "ok2": {
+      "dir": "D>H",
+      "kind": 17,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 2,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10900000066000000000000000C00",
+      "crc_le": "EC299A27",
+      "wire_hex": "0006564C0211160101120102030405060708090A0B0C0D0E0F10020101010101010A587DEF405AAD2EA10901010266010101010101020C05EC299A2700"
+    },
+    "open3": {
+      "dir": "H>D",
+      "kind": 16,
+      "session": "1112131415161718191A1B1C1D1E1F20",
+      "stream": 1,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10C000C67696D62616C2F7374617465",
+      "crc_le": "FA8BF22A",
+      "wire_hex": "0006564C0210170101121112131415161718191A1B1C1D1E1F20010101010101010A587DEF405AAD2EA10C120C67696D62616C2F7374617465FA8BF22A00"
+    },
+    "ok3": {
+      "dir": "D>H",
+      "kind": 17,
+      "session": "1112131415161718191A1B1C1D1E1F20",
+      "stream": 1,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10900000066000000000000000C00",
+      "crc_le": "72408B55",
+      "wire_hex": "0006564C0211160101121112131415161718191A1B1C1D1E1F20010101010101010A587DEF405AAD2EA10901010266010101010101020C0572408B5500"
+    },
+    "open4": {
+      "dir": "H>D",
+      "kind": 16,
+      "session": "2122232425262728292A2B2C2D2E2F30",
+      "stream": 1,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10C000C67696D62616C2F7374617465",
+      "crc_le": "C62C90A9",
+      "wire_hex": "0006564C0210170101122122232425262728292A2B2C2D2E2F30010101010101010A587DEF405AAD2EA10C120C67696D62616C2F7374617465C62C90A900"
+    },
+    "ok4": {
+      "dir": "D>H",
+      "kind": 17,
+      "session": "2122232425262728292A2B2C2D2E2F30",
+      "stream": 1,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10900000000000000000000000C00",
+      "crc_le": "64E95E57",
+      "wire_hex": "0006564C0211160101122122232425262728292A2B2C2D2E2F30010101010101010A587DEF405AAD2EA10901010101010101010101020C0564E95E5700"
+    },
+    "denySchemaReq": {
+      "dir": "H>D",
+      "kind": 16,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 3,
+      "seq": 0,
+      "payload_hex": "597DEF405AAD2EA10C000C67696D62616C2F7374617465",
+      "crc_le": "16492419",
+      "wire_hex": "0006564C0210170101120102030405060708090A0B0C0D0E0F10030101010101010A597DEF405AAD2EA10C120C67696D62616C2F73746174651649241900"
+    },
+    "denySchema": {
+      "dir": "D>H",
+      "kind": 18,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 3,
+      "seq": 0,
+      "payload_hex": "02587DEF405AAD2EA10C00",
+      "crc_le": "3CE34B62",
+      "wire_hex": "0006564C02120B0101120102030405060708090A0B0C0D0E0F10030101010101010B02587DEF405AAD2EA10C053CE34B6200"
+    },
+    "denyCapacityReq": {
+      "dir": "H>D",
+      "kind": 16,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 4,
+      "seq": 0,
+      "payload_hex": "587DEF405AAD2EA10B000C67696D62616C2F7374617465",
+      "crc_le": "8A692B31",
+      "wire_hex": "0006564C0210170101120102030405060708090A0B0C0D0E0F10040101010101010A587DEF405AAD2EA10B120C67696D62616C2F73746174658A692B3100"
+    },
+    "denyCapacity": {
+      "dir": "D>H",
+      "kind": 18,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 4,
+      "seq": 0,
+      "payload_hex": "03587DEF405AAD2EA10C00",
+      "crc_le": "5B69AED4",
+      "wire_hex": "0006564C02120B0101120102030405060708090A0B0C0D0E0F10040101010101010B03587DEF405AAD2EA10C055B69AED400"
+    },
+    "close1": {
+      "dir": "H>D",
+      "kind": 19,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 0,
+      "payload_hex": "",
+      "crc_le": "98637389",
+      "wire_hex": "0005564C0213010101120102030405060708090A0B0C0D0E0F1001010101010101059863738900"
+    },
+    "closed1": {
+      "dir": "D>H",
+      "kind": 20,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 0,
+      "payload_hex": "",
+      "crc_le": "81FFA845",
+      "wire_hex": "0005564C0214010101120102030405060708090A0B0C0D0E0F10010101010101010581FFA84500"
+    },
+    "invalid1": {
+      "dir": "D>H",
+      "kind": 33,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 0,
+      "payload_hex": "01",
+      "crc_le": "7DE4AB86",
+      "wire_hex": "0006564C0221010101120102030405060708090A0B0C0D0E0F100101010101010106017DE4AB8600"
+    },
+    "A": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 1,
+      "payload_hex": "650000000000000001000000000000000000003F",
+      "crc_le": "90C926ED",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F100101010201010102650101010101010201010101010101010101063F90C926ED00"
+    },
+    "B": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 2,
+      "payload_hex": "660000000000000051C3000000000000000000BF",
+      "crc_le": "5E882BA8",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F100101010202010102660101010101010351C3010101010101010106BF5E882BA800"
+    },
+    "C": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "1112131415161718191A1B1C1D1E1F20",
+      "stream": 1,
+      "seq": 1,
+      "payload_hex": "6700000000000000A1860100000000000000803E",
+      "crc_le": "2CA4B32E",
+      "wire_hex": "0006564C0220140101121112131415161718191A1B1C1D1E1F2001010102010101026701010101010104A1860101010101010107803E2CA4B32E00"
+    },
+    "C2": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 2,
+      "seq": 1,
+      "payload_hex": "6700000000000000A1860100000000000000803E",
+      "crc_le": "9912DDC3",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F1002010102010101026701010101010104A1860101010101010107803E9912DDC300"
+    },
+    "Cboot": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "2122232425262728292A2B2C2D2E2F30",
+      "stream": 1,
+      "seq": 1,
+      "payload_hex": "010000000000000001000000000000000000803E",
+      "crc_le": "1882A815",
+      "wire_hex": "0006564C0220140101122122232425262728292A2B2C2D2E2F300101010201010102010101010101010201010101010101010107803E1882A81500"
+    },
+    "Aneg": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 1,
+      "payload_hex": "65000000000000000807060504030201000000BF",
+      "crc_le": "E075FBDA",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F10010101020101010265010101010101090807060504030201010106BFE075FBDA00"
+    },
+    "repeatSource": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 2,
+      "payload_hex": "650000000000000001000000000000000000003F",
+      "crc_le": "F3F81A26",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F100101010202010102650101010101010201010101010101010101063FF3F81A2600"
+    },
+    "oldSample2": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 2,
+      "seq": 1,
+      "payload_hex": "660000000000000051C3000000000000000000BF",
+      "crc_le": "9052C580",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F100201010201010102660101010101010351C3010101010101010106BF9052C58000"
+    },
+    "oldSample3": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "1112131415161718191A1B1C1D1E1F20",
+      "stream": 1,
+      "seq": 1,
+      "payload_hex": "660000000000000051C3000000000000000000BF",
+      "crc_le": "25E4AB6D",
+      "wire_hex": "0006564C0220140101121112131415161718191A1B1C1D1E1F200101010201010102660101010101010351C3010101010101010106BF25E4AB6D00"
+    },
+    "gap": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 3,
+      "payload_hex": "6700000000000000A1860100000000000000803E",
+      "crc_le": "D90A7C51",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F1001010102030101026701010101010104A1860101010101010107803ED90A7C5100"
+    },
+    "badTime": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 2,
+      "payload_hex": "660000000000000001000000000000000000803E",
+      "crc_le": "CE997676",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F100101010202010102660101010101010201010101010101010107803ECE99767600"
+    },
+    "badPitch": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 2,
+      "payload_hex": "660000000000000051C300000000000000000040",
+      "crc_le": "0FDB5605",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F100101010202010102660101010101010351C3010101010101010106400FDB560500"
+    },
+    "badNaN": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 2,
+      "payload_hex": "660000000000000051C30000000000000000C07F",
+      "crc_le": "6792726F",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F100101010202010102660101010101010351C30101010101010107C07F6792726F00"
+    },
+    "badCrc": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 2,
+      "payload_hex": "660000000000000051C3000000000000000000BF",
+      "crc_le": "5F882BA8",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F100101010202010102660101010101010351C3010101010101010106BF5F882BA800",
+      "reject": "CRC"
+    },
+    "badLen": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 2,
+      "payload_hex": "660000000000000051C3000000000000000000BF",
+      "crc_le": "5A9502B4",
+      "wire_hex": "0006564C0220150101120102030405060708090A0B0C0D0E0F100101010202010102660101010101010351C3010101010101010106BF5A9502B400",
+      "reject": "Length"
+    },
+    "badVersion": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 2,
+      "payload_hex": "660000000000000051C3000000000000000000BF",
+      "crc_le": "177ED749",
+      "wire_hex": "0006564C0320140101120102030405060708090A0B0C0D0E0F100101010202010102660101010101010351C3010101010101010106BF177ED74900",
+      "reject": "Version"
+    },
+    "badFlags": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 2,
+      "payload_hex": "660000000000000051C3000000000000000000BF",
+      "crc_le": "B0E93BE8",
+      "wire_hex": "0006564C0220140201120102030405060708090A0B0C0D0E0F100101010202010102660101010101010351C3010101010101010106BFB0E93BE800",
+      "reject": "Flags"
+    },
+    "unknownKind": {
+      "dir": "D>H",
+      "kind": 119,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 2,
+      "payload_hex": "660000000000000051C3000000000000000000BF",
+      "crc_le": "9F94D1B2",
+      "wire_hex": "0006564C0277140101120102030405060708090A0B0C0D0E0F100101010202010102660101010101010351C3010101010101010106BF9F94D1B200",
+      "reject": "Kind"
+    },
+    "badSize": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 2,
+      "payload_hex": "660000000000000051C3000000000000000000BF01",
+      "crc_le": "2C20659A",
+      "wire_hex": "0006564C0220150101120102030405060708090A0B0C0D0E0F100101010202010102660101010101010351C3010101010101010107BF012C20659A00",
+      "reject": "BodyLength"
+    },
+    "seqZero": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 0,
+      "payload_hex": "660000000000000051C3000000000000000000BF",
+      "crc_le": "B37B58D9",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F100101010101010102660101010101010351C3010101010101010106BFB37B58D900",
+      "reject": "SequenceZero"
+    },
+    "wrongDirection": {
+      "dir": "H>D",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 2,
+      "payload_hex": "660000000000000051C3000000000000000000BF",
+      "crc_le": "5E882BA8",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F100101010202010102660101010101010351C3010101010101010106BF5E882BA800",
+      "reject": "Direction"
+    },
+    "beatMax": {
+      "dir": "D>H",
+      "kind": 4,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 0,
+      "seq": 4294967295,
+      "payload_hex": "",
+      "crc_le": "917356F0",
+      "wire_hex": "0005564C0204010101110102030405060708090A0B0C0D0E0F1001010109FFFFFFFF917356F000"
+    },
+    "dataMax": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 1,
+      "seq": 4294967295,
+      "payload_hex": "6700000000000000A1860100000000000000803E",
+      "crc_le": "AB2844E1",
+      "wire_hex": "0006564C0220140101120102030405060708090A0B0C0D0E0F1001010106FFFFFFFF6701010101010104A1860101010101010107803EAB2844E100"
+    },
+    "exampleOpen": {
+      "dir": "H>D",
+      "kind": 16,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 5,
+      "seq": 0,
+      "payload_hex": "F5611286F81E2EEE44030D666978747572652F6672616D65",
+      "crc_le": "172B4265",
+      "wire_hex": "0006564C0210180101120102030405060708090A0B0C0D0E0F10050101010101011DF5611286F81E2EEE44030D666978747572652F6672616D65172B426500"
+    },
+    "exampleOk": {
+      "dir": "D>H",
+      "kind": 17,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 5,
+      "seq": 0,
+      "payload_hex": "F5611286F81E2EEE0A00000000000000000000004403",
+      "crc_le": "0D6E7468",
+      "wire_hex": "0006564C0211160101120102030405060708090A0B0C0D0E0F10050101010101010AF5611286F81E2EEE0A010101010101010101010744030D6E746800"
+    },
+    "exampleData": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 5,
+      "seq": 1,
+      "payload_hex": "0100000000000000010000000000000040000000000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F80000000C0FFFFFFC1FFFFFFC2FFFFFFC3FFFFFFC4FFFFFFC5FFFFFFC6FFFFFFC7FFFFFFC8FFFFFFC9FFFFFFCAFFFFFFCBFFFFFFCCFFFFFFCDFFFFFFCEFFFFFFCFFFFFFFD0FFFFFFD1FFFFFFD2FFFFFFD3FFFFFFD4FFFFFFD5FFFFFFD6FFFFFFD7FFFFFFD8FFFFFFD9FFFFFFDAFFFFFFDBFFFFFFDCFFFFFFDDFFFFFFDEFFFFFFDFFFFFFFE0FFFFFFE1FFFFFFE2FFFFFFE3FFFFFFE4FFFFFFE5FFFFFFE6FFFFFFE7FFFFFFE8FFFFFFE9FFFFFFEAFFFFFFEBFFFFFFECFFFFFFEDFFFFFFEEFFFFFFEFFFFFFFF0FFFFFFF1FFFFFFF2FFFFFFF3FFFFFFF4FFFFFFF5FFFFFFF6FFFFFFF7FFFFFFF8FFFFFFF9FFFFFFFAFFFFFFFBFFFFFFFCFFFFFFFDFFFFFFFEFFFFFFFFFFFFFF000000000100000002000000030000000400000005000000060000000700000008000000090000000A0000000B0000000C0000000D0000000E0000000F000000100000001100000012000000130000001400000015000000160000001700000018000000190000001A0000001B0000001C0000001D0000001E0000001F000000200000002100000022000000230000002400000025000000260000002700000028000000290000002A0000002B0000002C0000002D0000002E0000002F000000300000003100000032000000330000003400000035000000360000003700000038000000390000003A0000003B0000003C0000003D0000003E0000003F0000002000000000010001000100010001000100010001000100010001000100010001000100010200000049000000000000000000E0BF10000000000102030405060708090A0B0C0D0E0F49000000000000000000E0BF10000000000102030405060708090A0B0C0D0E0F020000000200000049000000000000000000E0BF10000000000102030405060708090A0B0C0D0E0F49000000000000000000E0BF10000000000102030405060708090A0B0C0D0E0F0200000049000000000000000000E0BF10000000000102030405060708090A0B0C0D0E0F49000000000000000000E0BF10000000000102030405060708090A0B0C0D0E0F",
+      "crc_le": "308EF0F7",
+      "wire_hex": "0007564C02204C0301120102030405060708090A0B0C0D0E0F1005010102010101020101010101010102010101010101010240010101410102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F800101FFC0FFFFFFC1FFFFFFC2FFFFFFC3FFFFFFC4FFFFFFC5FFFFFFC6FFFFFFC7FFFFFFC8FFFFFFC9FFFFFFCAFFFFFFCBFFFFFFCCFFFFFFCDFFFFFFCEFFFFFFCFFFFFFFD0FFFFFFD1FFFFFFD2FFFFFFD3FFFFFFD4FFFFFFD5FFFFFFD6FFFFFFD7FFFFFFD8FFFFFFD9FFFFFFDAFFFFFFDBFFFFFFDCFFFFFFDDFFFFFFDEFFFFFFDFFFFFFFE0FFFFFFE1FFFFFFE2FFFFFFE3FFFFFFE4FFFFFFE5FFFFFFE6FFFFFFE7FFFFFFE8FFFFFFE9FFFFFFEAFFFFFFEBFFFFFFECFFFFFFEDFFFFFFEEFFFFFFEFFFFFFFF0FFFFFFF1FFFFFFF2FFFFFFF3FFFFFFF4FFFFFFF5FFFFFFF6FFFFFFF7FFFFFFF8FFFFFFF9FFFFFFFAFFFFFFFBFFFFFFFCFFFFFFFDFFFFFFFEFFFFFFFFFF03FFFF010101020101010202010102030101020401010205010102060101020701010208010102090101020A0101020B0101020C0101020D0101020E0101020F010102100101021101010212010102130101021401010215010102160101021701010218010102190101021A0101021B0101021C0101021D0101021E0101021F010102200101022101010222010102230101022401010225010102260101022701010228010102290101022A0101022B0101022C0101022D0101022E0101022F010102300101023101010232010102330101023401010235010102360101023701010238010102390101023A0101023B0101023C0101023D0101023E0101023F0101022001010102010201020102010201020102010201020102010201020102010201020103010201010249010101010101010104E0BF10010101110102030405060708090A0B0C0D0E0F49010101010101010104E0BF10010101110102030405060708090A0B0C0D0E0F020101020201010249010101010101010104E0BF10010101110102030405060708090A0B0C0D0E0F49010101010101010104E0BF10010101110102030405060708090A0B0C0D0E0F0201010249010101010101010104E0BF10010101110102030405060708090A0B0C0D0E0F49010101010101010104E0BF10010101140102030405060708090A0B0C0D0E0F308EF0F700"
+    },
+    "exampleOver": {
+      "dir": "D>H",
+      "kind": 32,
+      "session": "0102030405060708090A0B0C0D0E0F10",
+      "stream": 5,
+      "seq": 2,
+      "payload_hex": "020000000000000001000000000000000000000081000000C0FFFFFFC1FFFFFFC2FFFFFFC3FFFFFFC4FFFFFFC5FFFFFFC6FFFFFFC7FFFFFFC8FFFFFFC9FFFFFFCAFFFFFFCBFFFFFFCCFFFFFFCDFFFFFFCEFFFFFFCFFFFFFFD0FFFFFFD1FFFFFFD2FFFFFFD3FFFFFFD4FFFFFFD5FFFFFFD6FFFFFFD7FFFFFFD8FFFFFFD9FFFFFFDAFFFFFFDBFFFFFFDCFFFFFFDDFFFFFFDEFFFFFFDFFFFFFFE0FFFFFFE1FFFFFFE2FFFFFFE3FFFFFFE4FFFFFFE5FFFFFFE6FFFFFFE7FFFFFFE8FFFFFFE9FFFFFFEAFFFFFFEBFFFFFFECFFFFFFEDFFFFFFEEFFFFFFEFFFFFFFF0FFFFFFF1FFFFFFF2FFFFFFF3FFFFFFF4FFFFFFF5FFFFFFF6FFFFFFF7FFFFFFF8FFFFFFF9FFFFFFFAFFFFFFFBFFFFFFFCFFFFFFFDFFFFFFFEFFFFFFFFFFFFFF000000000100000002000000030000000400000005000000060000000700000008000000090000000A0000000B0000000C0000000D0000000E0000000F000000100000001100000012000000130000001400000015000000160000001700000018000000190000001A0000001B0000001C0000001D0000001E0000001F000000200000002100000022000000230000002400000025000000260000002700000028000000290000002A0000002B0000002C0000002D0000002E0000002F000000300000003100000032000000330000003400000035000000360000003700000038000000390000003A0000003B0000003C0000003D0000003E0000003F00000040000000000000000000000000000000",
+      "crc_le": "60782BEC",
+      "wire_hex": "0007564C0220280201120102030405060708090A0B0C0D0E0F1005010102020101020201010101010102010101010101010101010102810101FFC0FFFFFFC1FFFFFFC2FFFFFFC3FFFFFFC4FFFFFFC5FFFFFFC6FFFFFFC7FFFFFFC8FFFFFFC9FFFFFFCAFFFFFFCBFFFFFFCCFFFFFFCDFFFFFFCEFFFFFFCFFFFFFFD0FFFFFFD1FFFFFFD2FFFFFFD3FFFFFFD4FFFFFFD5FFFFFFD6FFFFFFD7FFFFFFD8FFFFFFD9FFFFFFDAFFFFFFDBFFFFFFDCFFFFFFDDFFFFFFDEFFFFFFDFFFFFFFE0FFFFFFE1FFFFFFE2FFFFFFE3FFFFFFE4FFFFFFE5FFFFFFE6FFFFFFE7FFFFFFE8FFFFFFE9FFFFFFEAFFFFFFEBFFFFFFECFFFFFFEDFFFFFFEEFFFFFFEFFFFFFFF0FFFFFFF1FFFFFFF2FFFFFFF3FFFFFFF4FFFFFFF5FFFFFFF6FFFFFFF7FFFFFFF8FFFFFFF9FFFFFFFAFFFFFFFBFFFFFFFCFFFFFFFDFFFFFFFEFFFFFFFFFF03FFFF010101020101010202010102030101020401010205010102060101020701010208010102090101020A0101020B0101020C0101020D0101020E0101020F010102100101021101010212010102130101021401010215010102160101021701010218010102190101021A0101021B0101021C0101021D0101021E0101021F010102200101022101010222010102230101022401010225010102260101022701010228010102290101022A0101022B0101022C0101022D0101022E0101022F010102300101023101010232010102330101023401010235010102360101023701010238010102390101023A0101023B0101023C0101023D0101023E0101023F0101024001010101010101010101010101010560782BEC00"
+    }
+  },
+  "framing": {
+    "noCode": {
+      "wire_hex": "0000",
+      "expect": "Idle"
+    },
+    "cobs": {
+      "wire_hex": "0004112200",
+      "expect": "Cobs"
+    },
+    "short": {
+      "wire_hex": "00021100",
+      "expect": "Short"
+    },
+    "cut": {
+      "wire_hex": "0006564C022014010112010203",
+      "expect": "Partial"
+    },
+    "end": {
+      "wire_hex": "0405060708090A0B0C0D0E0F100101010202010102660101010101010351C3010101010101010106BF5E882BA800",
+      "expect": "Continuation"
+    },
+    "encodedOver": {
+      "wire_hex": "000101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010100",
+      "expect": "EncodedLimit"
+    },
+    "decodedOver": {
+      "wire_hex": "0001010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010100",
+      "expect": "DecodedLimit"
+    },
+    "cobs254": {
+      "wire_hex": "00FF55555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555550100",
+      "expect": "CobsOnly",
+      "decoded_hex_byte": "55",
+      "repeat": 254
+    },
+    "cobs1024": {
+      "wire_hex": "00FF5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555FF5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555FF5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555FF555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555509555555555555555500",
+      "expect": "CobsOnly",
+      "decoded_hex_byte": "55",
+      "repeat": 1024
+    }
+  },
+  "segment_checks": [
+    {
+      "frame": "A",
+      "rx": "all two-part splits including 0 and 59, then one byte per call",
+      "expected": "exactly A once after the trailing delimiter"
+    },
+    {
+      "frame": "B",
+      "tx_accepted_bytes": [
+        0,
+        1,
+        0,
+        7,
+        12,
+        0,
+        39
+      ],
+      "expected": "exact wire_hex B, one complete frame, no heartbeat inserted"
+    },
+    {
+      "frame": "B",
+      "tx_accepted_bytes": [
+        12,
+        0
+      ],
+      "event": "link reset, transport releases buffer; never continue old tail on new link",
+      "expected": "old partial input cleared; parse hello2 as first new frame"
+    },
+    {
+      "frame": "B",
+      "tx_age_ms_at_first_byte": [
+        49,
+        50
+      ],
+      "expected": "49 permitted; 50 rejected before first byte. Both with independent fresh state."
+    },
+    {
+      "frame": "B",
+      "pre": "freshA",
+      "rx_segments_ms_bytes": [
+        [
+          100,
+          13
+        ],
+        [
+          299,
+          18
+        ],
+        [
+          300,
+          28
+        ]
+      ],
+      "expected": "Still partial at 299. At 300 PartialTimeout before remaining bytes. Discard through final 00. No B."
+    },
+    {
+      "frame": "B",
+      "tx_segments_ms_bytes": [
+        [
+          0,
+          12
+        ],
+        [
+          199,
+          0
+        ],
+        [
+          200,
+          0
+        ]
+      ],
+      "expected": "In progress at 199. Cancel the connection at 200 before another write. Reuse the buffer only after transport release."
+    }
+  ]
+}

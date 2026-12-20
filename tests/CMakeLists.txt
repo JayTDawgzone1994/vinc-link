@@ -1,0 +1,6 @@
+if(MSVC)
+    string(REPLACE "/EHsc" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
+endif()
+add_subdirectory(wire)
+add_subdirectory(protocol)
+add_subdirectory(injection)

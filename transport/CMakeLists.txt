@@ -1,0 +1,36 @@
+add_library(vinc_link_transport INTERFACE)
+add_library(vinc_link::transport ALIAS vinc_link_transport)
+set_target_properties(vinc_link_transport PROPERTIES EXPORT_NAME transport)
+target_compile_features(vinc_link_transport INTERFACE cxx_std_23)
+target_link_libraries(vinc_link_transport INTERFACE vinc_link::core vinc::osal)
+target_include_directories(vinc_link_transport INTERFACE
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
+    "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
+install(TARGETS vinc_link_transport EXPORT vinc_link_targets)
+install(DIRECTORY include/ DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
+
+if(BUILD_TESTING AND CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
+    find_package(Python3 3.11 REQUIRED COMPONENTS Interpreter)
+    add_executable(link_transport_test tests/loopback.cpp)
+    target_link_libraries(link_transport_test PRIVATE vinc_link::transport)
+    set_target_properties(link_transport_test PROPERTIES
+        CXX_STANDARD 23 CXX_STANDARD_REQUIRED YES CXX_EXTENSIONS NO)
+    if(MSVC)
+        target_compile_options(link_transport_test PRIVATE /W4 /permissive- /utf-8)
+    else()
+        target_compile_options(link_transport_test PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+
+    function(link_transport_run name mode)
+        add_test(NAME "${name}" COMMAND "${Python3_EXECUTABLE}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/measure.py" "$<TARGET_FILE:link_transport_test>" "${mode}")
+        set_tests_properties("${name}" PROPERTIES TIMEOUT 25 RUN_SERIAL TRUE)
+    endfunction()
+    link_transport_run(link.transport active)
+    link_transport_run(link.transport.idle idle)
+    add_test(NAME link.transport.boundaries COMMAND link_transport_test --boundaries)
+    set_tests_properties(link.transport.boundaries PROPERTIES TIMEOUT 10)
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        link_transport_run(link.transport.pty pty)
+    endif()
+endif()
